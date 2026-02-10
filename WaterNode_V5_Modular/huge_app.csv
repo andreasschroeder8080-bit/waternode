@@ -1,0 +1,22 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# ESP32-S3 16MB Flash - Optimized for Large OTA Firmware
+# Total: 16 MB (16,777,216 bytes)
+# 
+# Layout:
+# - NVS:     20 KB  (calibration, settings)
+# - OTA:      8 KB  (OTA state)
+# - app0:     6 MB  (main firmware)
+# - app1:     6 MB  (OTA firmware backup)
+# - LittleFS: 3.9 MB (PWA dashboard)
+#
+# V5.0.18-FAST-OTA-FIX:
+# ✅ 6 MB per OTA partition (was: 3 MB)
+# ✅ Supports firmware up to 6 MB
+# ✅ Still 3.9 MB for PWA files
+# ✅ Perfect for ESP32-S3 with 16MB Flash
+
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0x600000,
+app1,     app,  ota_1,   0x610000,0x600000,
+spiffs,   data, spiffs,  0xC10000,0x3F0000,
